@@ -8,7 +8,11 @@ A clean, simple resume you can send as a link and also save as a neat one-page P
 
 ![Preview](preview.png)
 
-## Use it in 3 steps
+## Edit it right in your browser
+
+Open the [live demo](https://ziadelhabashy.github.io/resume-template/) and click any text to change it: your name, job titles, dates, bullet points and section titles. Press **Enter** in a list to add a new line. For skills, click the skills box and type them with commas between them; they turn back into tags when you click away. Your edits are saved in that browser, so you can close the tab and come back. **Start over** brings back the sample resume. When you're done, click **Save as PDF**.
+
+## Or host your own copy in 3 steps
 
 1. **Get your own copy.** Click the green **Use this template** button at the top of this page, then **Create a new repository**. (Or click **Code → Download ZIP**.)
 2. **Make it yours.** In your copy, open `index.html`, click the ✏️ pencil, change the text in the **EDIT THIS** block, and click **Commit changes**.

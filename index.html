@@ -87,28 +87,41 @@
   .chips span { background: #F0F0EC; border-radius: 6px; padding: .15rem .55rem; font-size: .88rem; }
   .side .lvl { color: var(--soft); font-size: .88rem; }
   .hint { color: var(--soft); font-size: .85rem; text-align: center; margin: -2rem 0 2rem; }
+  .bar p { flex: 1 1 260px; line-height: 1.4; }
+  .bar .btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .bar button.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .saved { flex-basis: 100%; font-size: .82rem; color: var(--soft); min-height: 1.2em; }
+  [contenteditable] { outline: none; border-radius: 3px; }
+  [contenteditable]:hover { background: #FFF7D6; }
+  [contenteditable]:focus { background: #FFF2BF; box-shadow: 0 0 0 3px #FFF2BF; }
+  .chips[contenteditable]:focus { display: block; }
 
   @page { size: A4; margin: 0; } /* margin 0 stops the browser adding its date, title and link to the PDF */
   @media print {
     body { background: #fff; font-size: 10.5pt; }
     .bar, .hint { display: none; }
-    .page { box-shadow: none; padding: 14mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; margin: 0; max-width: none; }
+    .page { box-shadow: none; padding: 14mm; margin: 0; max-width: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
     .cols { grid-template-columns: minmax(0, 1fr) 58mm; gap: 8mm; }
     .contact a { border: 0; }
     h2 { break-after: avoid; }
     .chips span { border: 1px solid #ddd; background: none; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    [contenteditable]:hover, [contenteditable]:focus { background: none !important; box-shadow: none !important; }
   }
 </style>
 </head>
 <body>
 
 <div class="bar">
-  <p id="tip">Tip: press Ctrl+P (or Cmd+P on Mac) and choose “Save as PDF”.</p>
-  <button type="button" id="print">Save as PDF</button>
+  <p id="tip"><b>Click any text to edit it.</b> Press Enter in a list to add a line. Type skills with commas between them. Your changes stay in this browser. Then press Save as PDF (or Ctrl+P / Cmd+P).</p>
+  <div class="btns">
+    <button type="button" class="ghost" id="reset">Start over</button>
+    <button type="button" id="print">Save as PDF</button>
+  </div>
+  <div class="saved" id="saved" aria-live="polite"></div>
 </div>
 
-<article class="page">
+<article class="page" id="cv">
   <header>
     <h1 id="name"></h1>
     <p class="role" id="role"></p>
@@ -167,29 +180,122 @@
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const E = 'contenteditable="true" spellcheck="true"';
   const entry = j => `
     <div class="job">
-      <div class="top"><h3>${esc(j.title)}</h3><span class="when">${esc(j.when)}</span></div>
-      <p class="where">${esc([j.company, j.place].filter(Boolean).join(', '))}</p>
-      ${j.points && j.points.length ? `<ul>${j.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+      <div class="top"><h3 ${E}>${esc(j.title)}</h3><span class="when" ${E}>${esc(j.when)}</span></div>
+      <p class="where" ${E}>${esc([j.company, j.place].filter(Boolean).join(', '))}</p>
+      ${j.points && j.points.length ? `<ul ${E}>${j.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
     </div>`;
+  const chips = list => list.map(s => `<span>${esc(s)}</span>`).join('');
 
-  document.title = CONFIG.NAME + ' – Resume';
-  $('name').textContent = CONFIG.NAME;
-  $('role').textContent = CONFIG.ROLE;
-  $('contact').innerHTML = CONFIG.CONTACT.map(c => c.url
-    ? `<a href="${esc(c.url)}">${esc(c.label)}</a>`
-    : `<span>${esc(c.label)}</span>`).join('');
+  function build() {
+    $('name').innerHTML = esc(CONFIG.NAME);
+    $('role').innerHTML = esc(CONFIG.ROLE);
+    $('contact').innerHTML = CONFIG.CONTACT.map(c => c.url
+      ? `<a href="${esc(c.url)}">${esc(c.label)}</a>`
+      : `<span>${esc(c.label)}</span>`).join('');
 
-  $('main').innerHTML = `
-    ${CONFIG.SUMMARY ? `<section><h2>Profile</h2><p class="summary">${esc(CONFIG.SUMMARY)}</p></section>` : ''}
-    <section><h2>Experience</h2>${CONFIG.EXPERIENCE.map(entry).join('')}</section>
-    <section><h2>Education</h2>${CONFIG.EDUCATION.map(entry).join('')}</section>`;
+    $('main').innerHTML = `
+      ${CONFIG.SUMMARY ? `<section><h2 ${E}>Profile</h2><p class="summary" ${E}>${esc(CONFIG.SUMMARY)}</p></section>` : ''}
+      <section><h2 ${E}>Experience</h2>${CONFIG.EXPERIENCE.map(entry).join('')}</section>
+      <section><h2 ${E}>Education</h2>${CONFIG.EDUCATION.map(entry).join('')}</section>`;
 
-  $('side').innerHTML = `
-    <section><h2>Skills</h2><div class="chips">${CONFIG.SKILLS.map(s => `<span>${esc(s)}</span>`).join('')}</div></section>
-    ${CONFIG.LANGUAGES.length ? `<section><h2>Languages</h2><ul>${CONFIG.LANGUAGES.map(l => `<li>${esc(l.name)} <span class="lvl">· ${esc(l.level)}</span></li>`).join('')}</ul></section>` : ''}
-    ${CONFIG.EXTRA.length ? `<section><h2>${esc(CONFIG.EXTRA_TITLE)}</h2><ul>${CONFIG.EXTRA.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}`;
+    $('side').innerHTML = `
+      <section><h2 ${E}>Skills</h2><div class="chips" ${E}>${chips(CONFIG.SKILLS)}</div></section>
+      ${CONFIG.LANGUAGES.length ? `<section><h2 ${E}>Languages</h2><ul ${E}>${CONFIG.LANGUAGES.map(l => `<li>${esc(l.name)} <span class="lvl">· ${esc(l.level)}</span></li>`).join('')}</ul></section>` : ''}
+      ${CONFIG.EXTRA.length ? `<section><h2 ${E}>${esc(CONFIG.EXTRA_TITLE)}</h2><ul ${E}>${CONFIG.EXTRA.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}`;
+  }
+
+  // ---- Click-to-edit: changes are kept in this browser ----
+  const STORE = 'resume-template:v1';
+  const cv = $('cv');
+  ['name', 'role', 'contact'].forEach(id => { $(id).setAttribute('contenteditable', 'true'); $(id).setAttribute('spellcheck', 'true'); });
+
+  // Keep only the tags this layout uses, so saved edits stay clean.
+  function clean(html) {
+    const t = document.createElement('template');
+    t.innerHTML = html;
+    const ok = new Set(['HEADER','H1','P','DIV','ASIDE','SECTION','H2','H3','SPAN','UL','LI','A','B','STRONG','I','EM','BR']);
+    t.content.querySelectorAll('*').forEach(el => {
+      if (!ok.has(el.tagName)) { el.replaceWith(...el.childNodes); return; }
+      [...el.attributes].forEach(at => { if (!['class','id','contenteditable','spellcheck','href'].includes(at.name)) el.removeAttribute(at.name); });
+      if (el.hasAttribute('href') && !/^(https?:|mailto:|tel:)/i.test(el.getAttribute('href'))) el.removeAttribute('href');
+    });
+    return t.innerHTML;
+  }
+
+  // Point each contact link at what its text now says.
+  function relink() {
+    $('contact').querySelectorAll('a').forEach(a => {
+      const t = a.textContent.trim();
+      if (/^\S+@\S+\.\S+$/.test(t)) a.href = 'mailto:' + t;
+      else if (/^\+?[\d\s()-]{6,}$/.test(t)) a.href = 'tel:' + t.replace(/[^\d+]/g, '');
+      else if (/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(t)) a.href = /^https?:/i.test(t) ? t : 'https://' + t;
+    });
+  }
+
+  // Skills: plain comma list while typing, chips again afterwards.
+  function chipsFocus(e) {
+    const c = e.target.closest('.chips'); if (!c || c.dataset.typing) return;
+    c.dataset.typing = '1';
+    const parts = [...c.querySelectorAll('span')].map(s => s.textContent.trim()).filter(Boolean);
+    if (parts.length) c.textContent = parts.join(', ') + ', ';
+    const r = document.createRange(); r.selectNodeContents(c); r.collapse(false);
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  }
+  function chipsBlur(e) {
+    const c = e.target.closest('.chips'); if (!c) return;
+    delete c.dataset.typing;
+    c.innerHTML = chips(c.textContent.split(',').map(s => s.trim()).filter(Boolean));
+    save();
+  }
+
+  let saved = null;
+  try { saved = localStorage.getItem(STORE); } catch (e) {}
+  if (saved) {
+    cv.innerHTML = clean(saved);
+    cv.querySelectorAll('.chips').forEach(c => {
+      delete c.dataset.typing;
+      if (!c.querySelector('span')) c.innerHTML = chips(c.textContent.split(',').map(s => s.trim()).filter(Boolean));
+    });
+  } else build();
+  document.title = $('name').textContent.trim() + ' – Resume';
+
+  const note = $('saved');
+  let timer;
+  function save() {
+    try { localStorage.setItem(STORE, cv.innerHTML); note.textContent = 'Saved in this browser'; } catch (e) { note.textContent = ''; }
+  }
+  cv.addEventListener('input', () => {
+    relink();
+    document.title = $('name').textContent.trim() + ' – Resume';
+    clearTimeout(timer); timer = setTimeout(save, 400);
+  });
+  cv.addEventListener('focusin', chipsFocus);
+  cv.addEventListener('focusout', chipsBlur);
+  // In the contact line, links are text while editing, so a click puts the cursor there.
+  $('contact').addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+  // Paste as plain text, so formatting from other apps does not sneak in.
+  cv.addEventListener('paste', e => {
+    e.preventDefault();
+    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+  });
+
+  const resetBtn = $('reset');
+  let armed = null;
+  resetBtn.addEventListener('click', () => {
+    if (!armed) {
+      resetBtn.textContent = 'Clear all edits?';
+      armed = setTimeout(() => { armed = null; resetBtn.textContent = 'Start over'; }, 4000);
+      return;
+    }
+    clearTimeout(armed); armed = null; resetBtn.textContent = 'Start over';
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    build();
+    document.title = CONFIG.NAME + ' – Resume';
+    note.textContent = 'Back to the sample resume';
+  });
 
   $('print').addEventListener('click', () => {
     try { window.print(); }
