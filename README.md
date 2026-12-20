@@ -38,6 +38,7 @@ const CONFIG = {
 ```
 
 - **To make a PDF:** open your page, click **Save as PDF** (or press Ctrl+P / Cmd+P) and pick **Save as PDF**. The buttons and grey background are hidden in the PDF.
+- **No date or web link on the PDF:** the template already hides them. If your browser still adds them, open **More settings** in the print window and untick **Headers and footers**.
 - It is set up for A4 paper. For US Letter, change `size: A4` to `size: letter` in the CSS.
 - Keep it to one page for the best PDF. Long resumes flow onto a second page without cutting a job in half.
 

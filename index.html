@@ -88,11 +88,11 @@
   .side .lvl { color: var(--soft); font-size: .88rem; }
   .hint { color: var(--soft); font-size: .85rem; text-align: center; margin: -2rem 0 2rem; }
 
-  @page { size: A4; margin: 14mm 14mm; }
+  @page { size: A4; margin: 0; } /* margin 0 stops the browser adding its date, title and link to the PDF */
   @media print {
     body { background: #fff; font-size: 10.5pt; }
     .bar, .hint { display: none; }
-    .page { box-shadow: none; padding: 0; margin: 0; max-width: none; }
+    .page { box-shadow: none; padding: 14mm; -webkit-box-decoration-break: clone; box-decoration-break: clone; margin: 0; max-width: none; }
     .cols { grid-template-columns: minmax(0, 1fr) 58mm; gap: 8mm; }
     .contact a { border: 0; }
     h2 { break-after: avoid; }
