@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printable Resume Page – Free HTML CV Template</title>
+<meta name="description" content="A clean one-page resume website that looks good on phones and prints perfectly to an A4 or Letter PDF. Free HTML CV template, one file, no install.">
+<meta name="keywords" content="resume template, cv template, html resume, printable resume, resume to pdf, online cv, personal resume website, free html template">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/resume-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Printable Resume Page – Free HTML CV Template">
+<meta property="og:description" content="A clean one-page resume website that looks good on phones and prints perfectly to a PDF.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/resume-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/resume-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #E9E9E6;
+    --paper: #FFFFFF;
+    --ink: #161616;
+    --soft: #5A5A57;
+    --line: #DADAD5;
+    --accent: #1F4FD1;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15.5px/1.5 "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  .bar {
+    max-width: 860px; margin: 0 auto;
+    padding: 1rem 1rem .8rem;
+    display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between;
+  }
+  .bar p { margin: 0; color: var(--soft); font-size: .9rem; }
+  .bar button {
+    font: inherit; font-weight: 700;
+    min-height: 44px; padding: 0 1.3rem;
+    border-radius: 8px; border: 0;
+    background: var(--ink); color: #fff; cursor: pointer;
+  }
+  .bar button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto 3rem;
+    background: var(--paper);
+    padding: clamp(1.4rem, 5vw, 3rem);
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 40px -20px rgba(0,0,0,.25);
+  }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 1.1rem; margin-bottom: 1.4rem; }
+  h1 { font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.05; margin: 0; font-weight: 700; letter-spacing: -.01em; }
+  .role { font-size: 1.15rem; color: var(--accent); font-weight: 500; margin: .3rem 0 .8rem; }
+  .contact { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .92rem; color: var(--soft); }
+  .contact a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 2rem; }
+  @media (max-width: 680px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+  h2 {
+    font-size: .95rem; font-weight: 700;
+    margin: 1.4rem 0 .6rem;
+    padding-bottom: .3rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+  section:first-child h2 { margin-top: 0; }
+  .summary { margin: 0; }
+  .job { margin-bottom: 1.1rem; break-inside: avoid; }
+  .job .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+  .job h3 { font-size: 1.02rem; margin: 0; font-weight: 700; }
+  .job .when { color: var(--soft); font-size: .9rem; white-space: nowrap; }
+  .job .where { color: var(--soft); font-size: .93rem; margin: .05rem 0 .3rem; }
+  .job ul { margin: 0; padding-left: 1.1rem; }
+  .job li { margin: .15rem 0; }
+  .side ul { list-style: none; margin: 0; padding: 0; }
+  .side li { margin: .25rem 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .chips span { background: #F0F0EC; border-radius: 6px; padding: .15rem .55rem; font-size: .88rem; }
+  .side .lvl { color: var(--soft); font-size: .88rem; }
+  .hint { color: var(--soft); font-size: .85rem; text-align: center; margin: -2rem 0 2rem; }
+
+  @page { size: A4; margin: 14mm 14mm; }
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .bar, .hint { display: none; }
+    .page { box-shadow: none; padding: 0; margin: 0; max-width: none; }
+    .cols { grid-template-columns: minmax(0, 1fr) 58mm; gap: 8mm; }
+    .contact a { border: 0; }
+    h2 { break-after: avoid; }
+    .chips span { border: 1px solid #ddd; background: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <p id="tip">Tip: press Ctrl+P (or Cmd+P on Mac) and choose “Save as PDF”.</p>
+  <button type="button" id="print">Save as PDF</button>
+</div>
+
+<article class="page">
+  <header>
+    <h1 id="name"></h1>
+    <p class="role" id="role"></p>
+    <div class="contact" id="contact"></div>
+  </header>
+  <div class="cols">
+    <div class="main" id="main"></div>
+    <aside class="side" id="side"></aside>
+  </div>
+</article>
+
+<script>
+{
+  // ============ EDIT THIS: your whole resume is here ============
+  const CONFIG = {
+    NAME: 'Your Name',
+    ROLE: 'Product Designer',
+    CONTACT: [
+      { label: 'you@example.com', url: 'mailto:you@example.com' },
+      { label: '+00 000 000 0000', url: 'tel:+000000000000' },
+      { label: 'Your City, Country', url: '' },
+      { label: 'linkedin.com/in/yourname', url: 'https://linkedin.com/in/yourname' },
+      { label: 'yourwebsite.com', url: 'https://yourwebsite.com' }
+    ],
+
+    SUMMARY: 'Designer with 5 years of experience turning complex problems into simple, friendly products. I enjoy working closely with engineers and testing ideas early with real users.',
+
+    EXPERIENCE: [
+      { title: 'Senior Product Designer', company: 'Company Name', place: 'City', when: '2024 – Present', points: [
+        'Led the redesign of the mobile app, raising weekly active users by 18%.',
+        'Built and maintained a design system used by 4 product teams.',
+        'Ran monthly user interviews and shared findings with the whole company.'
+      ]},
+      { title: 'Product Designer', company: 'Another Company', place: 'City', when: '2021 – 2024', points: [
+        'Designed the checkout flow that cut drop-off by a quarter.',
+        'Worked with marketing on the new brand and website.'
+      ]},
+      { title: 'Design Intern', company: 'Studio Name', place: 'City', when: '2020', points: [
+        'Made icons, social posts and presentation decks for clients.'
+      ]}
+    ],
+
+    EDUCATION: [
+      { title: 'B.A. in Graphic Design', company: 'University Name', place: 'City', when: '2016 – 2020', points: [] }
+    ],
+
+    SKILLS: ['Figma', 'Prototyping', 'User research', 'Design systems', 'HTML & CSS', 'Illustration'],
+    LANGUAGES: [
+      { name: 'English', level: 'Fluent' },
+      { name: 'Arabic', level: 'Native' }
+    ],
+    EXTRA_TITLE: 'Certificates',
+    EXTRA: ['Google UX Design Certificate, 2022', 'Volunteer mentor, Design Club']
+  };
+  // ==============================================================
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const entry = j => `
+    <div class="job">
+      <div class="top"><h3>${esc(j.title)}</h3><span class="when">${esc(j.when)}</span></div>
+      <p class="where">${esc([j.company, j.place].filter(Boolean).join(', '))}</p>
+      ${j.points && j.points.length ? `<ul>${j.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+    </div>`;
+
+  document.title = CONFIG.NAME + ' – Resume';
+  $('name').textContent = CONFIG.NAME;
+  $('role').textContent = CONFIG.ROLE;
+  $('contact').innerHTML = CONFIG.CONTACT.map(c => c.url
+    ? `<a href="${esc(c.url)}">${esc(c.label)}</a>`
+    : `<span>${esc(c.label)}</span>`).join('');
+
+  $('main').innerHTML = `
+    ${CONFIG.SUMMARY ? `<section><h2>Profile</h2><p class="summary">${esc(CONFIG.SUMMARY)}</p></section>` : ''}
+    <section><h2>Experience</h2>${CONFIG.EXPERIENCE.map(entry).join('')}</section>
+    <section><h2>Education</h2>${CONFIG.EDUCATION.map(entry).join('')}</section>`;
+
+  $('side').innerHTML = `
+    <section><h2>Skills</h2><div class="chips">${CONFIG.SKILLS.map(s => `<span>${esc(s)}</span>`).join('')}</div></section>
+    ${CONFIG.LANGUAGES.length ? `<section><h2>Languages</h2><ul>${CONFIG.LANGUAGES.map(l => `<li>${esc(l.name)} <span class="lvl">· ${esc(l.level)}</span></li>`).join('')}</ul></section>` : ''}
+    ${CONFIG.EXTRA.length ? `<section><h2>${esc(CONFIG.EXTRA_TITLE)}</h2><ul>${CONFIG.EXTRA.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}`;
+
+  $('print').addEventListener('click', () => {
+    try { window.print(); }
+    catch (e) { $('tip').textContent = 'Printing is blocked in this preview. Open the page on its own, then press Ctrl+P (Cmd+P on Mac).'; }
+  });
+}
+</script>
+</body>
+</html>

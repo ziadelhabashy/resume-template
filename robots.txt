@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ziadelhabashy.github.io/resume-template/sitemap.xml
